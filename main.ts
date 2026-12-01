@@ -156,7 +156,13 @@ function main(): void {
   const line = champion.text;
 
   // Gate, mirroring RULES.txt: UTF-8 text of 1 to 180 characters, a single
-  // line, not only white space.
+  // line, not only white space. The judge brief adds a second cap: at most
+  // 25 words. The champion is 23 words; enforce both caps here so a future
+  // pool change can never ship a line the gate or the judge would refuse.
+  const wordCount = line.trim().split(/\s+/).length;
+  if (wordCount > 25) {
+    throw new Error(`Champion is ${wordCount} words, over the 25-word cap.`);
+  }
   if (line.length < 1 || line.length > 180) {
     throw new Error(`Champion is ${line.length} characters, outside 1-180.`);
   }
